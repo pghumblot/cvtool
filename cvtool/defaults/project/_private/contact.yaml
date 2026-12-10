@@ -1,0 +1,11 @@
+# Coordonnées : ce fichier est ignoré par Git (dossier private/). Ne jamais le committer.
+# En CI, son contenu est fourni par le secret CV_CONTACT.
+email: camille.martin@example.com
+phone: "+33 6 00 00 00 00"   # pii: ok (numéro fictif)
+location: Lyon, France
+
+# Version publique (cv build --public, cv draft --public) : utilisée pour un CV partagé en ligne.
+# Toute clé absente est retirée (ici : pas de téléphone).
+public:
+  email: contact@example.com
+  location: Lyon, France

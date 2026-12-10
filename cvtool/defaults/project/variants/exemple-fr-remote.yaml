@@ -1,0 +1,8 @@
+# Variante full remote, version détaillée.
+master: content/master.fr.yaml
+language: fr
+tags: [core, remote, detail]
+output_name: CV_Camille_Martin_FR_Remote
+max_pages: 2
+design: hybride-gauche
+colors: petrole

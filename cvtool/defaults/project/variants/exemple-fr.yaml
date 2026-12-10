@@ -1,0 +1,9 @@
+# Variante standard : tronc commun en français, 1 page.
+master: content/master.fr.yaml
+language: fr
+tags: [core]            # tags inclus (les éléments sans tags sont toujours inclus)
+# version: "1.0"        # à ajouter pour publier ; `cv bump` l'incrémente ensuite, la CI publie le tag
+output_name: CV_Camille_Martin_FR
+max_pages: 1            # contrôlé par la vérification ATS (erreur si dépassé)
+design: classic         # voir `cv list` : designs fournis par l'outil ou dans config/designs/
+colors: ardoise         # palette nommée (config/palettes.yaml)

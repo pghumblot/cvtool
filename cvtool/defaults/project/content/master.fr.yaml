@@ -1,0 +1,91 @@
+# =============================================================================
+# MASTER FR — source de vérité unique du CV en français (personne fictive).
+# Chaque variante (variants/*.yaml) en dérive un CV en filtrant les éléments par tags.
+#
+#   - élément sans tags -> présent dans toutes les variantes
+#   - élément avec tags -> présent seulement si la variante inclut au moins un de ces tags
+# Une puce peut s'écrire en texte simple, ou sous la forme {text: ..., tags: [...]}.
+#
+# Les coordonnées (e-mail, téléphone, localisation) ne sont PAS ici :
+# elles vivent dans private/contact.yaml, ignoré par Git.
+# =============================================================================
+cv:
+  name: Camille Martin
+  headline: Ingénieure backend · Python · API · Données
+  social_networks:
+    - network: GitHub
+      username: camille-martin-exemple
+  custom_connections:
+    - {text: "Mobilité : Lyon ou full remote", icon: location-arrow, tags: [remote]}
+
+  sections:
+    Profil:
+      - text: >-
+          Ingénieure backend avec 6 ans d'expérience sur des API Python à fort trafic, dans le
+          e-commerce et la logistique. J'aime les systèmes simples, observables et bien documentés.
+      - text: Je recherche un poste backend en full remote.
+        tags: [remote]
+
+    Expérience professionnelle:
+      - company: Entrepôts du Rhône
+        position: Ingénieure backend senior
+        location: Lyon, France
+        start_date: 2022-03
+        end_date: present
+        summary: >-
+          *Logisticien régional : 12 entrepôts, 40 000 colis par jour, équipe technique de 15 personnes.*
+        highlights:
+          - >-
+            **API de suivi de colis** : refonte en FastAPI et PostgreSQL, latence p95 divisée par 3,
+            2 millions d'appels par jour.
+          - >-
+            **Fiabilité** : files de messages (RabbitMQ), reprises idempotentes, tableaux de bord Grafana ;
+            incidents de production divisés par 2 en un an.
+          - text: >-
+              **Outillage interne** : génération des étiquettes transporteurs et réconciliation des factures.
+            tags: [detail]
+          - >-
+            **Transmission** : mentorat de 2 développeurs juniors, rédaction des guides de contribution.
+
+      - company: Boutique Exemple
+        position: Développeuse backend
+        location: Villeurbanne, France
+        start_date: 2019-01
+        end_date: 2022-02
+        summary: "*Site e-commerce de mobilier, 300 000 visiteurs par mois.*"
+        highlights:
+          - >-
+            **Paiement** : intégration de deux prestataires de paiement et des remboursements partiels.
+          - >-
+            **Catalogue** : synchronisation nocturne avec l'ERP (Python, Celery), temps de traitement −70 %.
+          - text: "**Qualité** : couverture de tests portée de 35 % à 80 %, intégration continue GitLab CI."
+            tags: [detail]
+
+    Compétences techniques:
+      - label: Langages
+        details: Python, SQL, Bash, TypeScript (notions)
+      - label: Backend
+        details: FastAPI, Django, Celery, RabbitMQ, REST, OpenAPI
+      - label: Données
+        details: PostgreSQL, Redis, dbt (notions)
+      - label: Exploitation
+        details: Docker, GitLab CI, Grafana, Sentry, Linux
+
+    Formation:
+      - institution: Université Exemple
+        area: "Master Informatique"
+        end_date: 2018
+        location: Lyon, France
+
+    Certifications:
+      - label: "2021"
+        details: Certification PostgreSQL (exemple)
+
+    Langues:
+      - label: Français
+        details: langue maternelle
+      - label: Anglais
+        details: courant (C1)
+
+    Centres d'intérêt:
+      - Escalade, photographie argentique, ateliers de code pour collégiens.

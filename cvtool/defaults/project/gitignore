@@ -1,0 +1,11 @@
+# Coordonnées privées : jamais dans Git
+private/
+# Sorties locales
+build/
+drafts/
+.cv-cache/
+.venv/
+__pycache__/
+.DS_Store
+# Photos de test
+assets/_*

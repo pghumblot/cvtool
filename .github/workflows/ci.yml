@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install pandoc and poppler
+        run: sudo apt-get update -q && sudo apt-get install -y -q pandoc poppler-utils
+      - name: Tests
+        run: uv run --group dev pytest -q
+      - name: Aucune donnée personnelle dans le dépôt
+        run: uv run cv check-pii
+        env:
+          CV_ROOT: ${{ github.workspace }}
+
+  example:
+    # Rendu complet du CV d'exemple (cv init) avec vérification ATS : doit rester sans erreur.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install pandoc and poppler
+        run: sudo apt-get update -q && sudo apt-get install -y -q pandoc poppler-utils
+      - name: Build de l'exemple
+        run: |
+          uv run cv init "$RUNNER_TEMP/exemple"
+          cd "$RUNNER_TEMP/exemple" && git init -q
+          uv run --project "$GITHUB_WORKSPACE" cv build --all
+          uv run --project "$GITHUB_WORKSPACE" cv build exemple-fr --public --no-docx
+          cat build/*/ats-report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exemple
+          path: ${{ runner.temp }}/exemple/build/

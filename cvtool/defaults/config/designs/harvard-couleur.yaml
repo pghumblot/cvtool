@@ -1,0 +1,85 @@
+# Design « harvard-couleur ». Toute modification visible = incrémenter meta.version et noter dans DESIGNS.md.
+meta:
+  version: 1
+  description: 'B — harvard en couleur : XCharter partout, titres centrés entre deux traits.'
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 1.4cm
+    bottom_margin: 1.4cm
+    left_margin: 1.6cm
+    right_margin: 1.6cm
+    show_footer: true
+    show_top_note: false
+  colors:
+    body: rgb(25, 25, 25)
+    connections: rgb(70, 70, 70)
+    footer: rgb(130, 130, 130)
+  typography:
+    alignment: left
+    font_size:
+      body: 10pt
+      headline: 11pt
+      connections: 9pt
+      name: 25pt
+      section_titles: 1.3em
+    font_family:
+      name: XCharter
+      section_titles: XCharter
+      body: XCharter
+      headline: XCharter
+      connections: XCharter
+  sections:
+    space_between_regular_entries: 0.9em
+    show_time_spans_in: []
+  entries:
+    date_and_location_width: 4.1cm
+    short_second_row: false
+    highlights:
+      space_above: 0.08cm
+  templates:
+    footer: '*NAME — PAGE_NUMBER/TOTAL_PAGES*'
+    one_line_entry:
+      main_column: '**LABEL** : DETAILS'
+    experience_entry:
+      main_column: '⟦accent⟧**COMPANY**⟦/⟧ -- LOCATION
+
+        *POSITION*
+
+        ⟦muted⟧SUMMARY⟦/⟧
+
+        HIGHLIGHTS'
+      date_and_location_column: DATE
+    education_entry:
+      main_column: '**INSTITUTION** -- LOCATION
+
+        AREA
+
+        SUMMARY
+
+        HIGHLIGHTS'
+      date_and_location_column: DATE
+      degree_column: null
+    normal_entry:
+      main_column: '⟦accent⟧**NAME**⟦/⟧ -- LOCATION
+
+        ⟦muted⟧SUMMARY⟦/⟧
+
+        HIGHLIGHTS'
+      date_and_location_column: DATE
+  header:
+    photo_width: 2.8cm
+    connections:
+      show_icons: true
+      separator: ''
+      space_between_connections: 0.4cm
+      phone_number_format: international
+    alignment: center
+    space_below_name: 0.35cm
+    space_below_headline: 0.3cm
+    space_below_connections: 0.35cm
+  section_titles:
+    type: centered_with_centered_partial_line
+    space_above: 0.45cm
+    space_below: 0.2cm

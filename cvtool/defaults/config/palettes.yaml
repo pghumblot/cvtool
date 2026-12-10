@@ -1,0 +1,32 @@
+# Couleurs d'accent nommées. Utilisation dans une variante : `colors: <nom>`
+# - une chaîne : une seule couleur pour nom, titre, titres de section, liens et entreprises
+# - un dictionnaire : plusieurs tons (clés : name, headline, section_titles, links, company)
+palettes:
+  bleu-nuit: "rgb(0, 61, 112)"     # #003D70
+  ardoise: "rgb(52, 84, 122)"      # #34547A
+  bleu-vif: "rgb(36, 113, 245)"    # #2471F5
+  indigo: "rgb(65, 36, 245)"       # #4124F5
+  violet: "rgb(168, 36, 245)"      # #A824F5
+  nuit: "rgb(4, 0, 112)"           # #040070
+  petrole: "rgb(0, 92, 102)"       # #005C66
+  graphite: "rgb(45, 45, 45)"      # #2D2D2D
+
+  # Déclinaisons multi-tons autour de #040070
+  nuit-indigo:          # structure sombre, repères indigo
+    name: "rgb(4, 0, 112)"
+    section_titles: "rgb(4, 0, 112)"
+    headline: "rgb(65, 36, 245)"
+    company: "rgb(65, 36, 245)"
+    links: "rgb(65, 36, 245)"
+  nuit-bleu:            # structure sombre, repères bleu vif
+    name: "rgb(4, 0, 112)"
+    section_titles: "rgb(4, 0, 112)"
+    headline: "rgb(36, 113, 245)"
+    company: "rgb(36, 113, 245)"
+    links: "rgb(36, 113, 245)"
+  nuit-trio:            # trois tons : nuit (structure), indigo (entreprises), lavande (titre, liens)
+    name: "rgb(4, 0, 112)"
+    section_titles: "rgb(4, 0, 112)"
+    company: "rgb(65, 36, 245)"
+    headline: "rgb(110, 100, 225)"
+    links: "rgb(110, 100, 225)"

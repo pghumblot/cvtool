@@ -1,0 +1,48 @@
+# Design « classic ». Toute modification visible = incrémenter meta.version et noter dans DESIGNS.md.
+meta:
+  version: 1
+  description: 'Thème classic retouché : en-tête centré, titres de section avec trait plein, police unique.'
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 1.4cm
+    bottom_margin: 1.4cm
+    left_margin: 1.6cm
+    right_margin: 1.6cm
+    show_footer: true
+    show_top_note: false
+  colors:
+    name: rgb(0, 61, 112)
+    headline: rgb(0, 61, 112)
+    connections: rgb(60, 60, 60)
+    section_titles: rgb(0, 61, 112)
+    links: rgb(0, 61, 112)
+  typography:
+    font_size:
+      body: 10pt
+      name: 24pt
+      headline: 11pt
+      connections: 9pt
+    alignment: left
+  header:
+    space_below_name: 0.35cm
+    space_below_headline: 0.35cm
+    space_below_connections: 0.4cm
+    connections:
+      phone_number_format: international
+  section_titles:
+    space_above: 0.4cm
+    space_below: 0.2cm
+  sections:
+    space_between_regular_entries: 0.9em
+    show_time_spans_in: []
+  entries:
+    date_and_location_width: 3.6cm
+    highlights:
+      space_above: 0.1cm
+    degree_width: 0cm
+  templates:
+    footer: '*NAME — PAGE_NUMBER/TOTAL_PAGES*'
+    one_line_entry:
+      main_column: '**LABEL** : DETAILS'

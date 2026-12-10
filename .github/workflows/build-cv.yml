@@ -1,0 +1,101 @@
+name: build-cv (réutilisable)
+
+# Workflow appelé par un dépôt de CV :
+#   jobs:
+#     cv:
+#       uses: pghumblot/cvtool/.github/workflows/build-cv.yml@v1.0.0
+#       secrets:
+#         CV_CONTACT: ${{ secrets.CV_CONTACT }}
+#
+# - Push sur main : construit toutes les variantes (PDF, Word, rapport ATS, artefacts 30 jours), puis publie
+#   une Release pour chaque variante dont `version:` n'est pas encore publiée (tag <variante>/v<version>).
+# - Push d'un tag <variante>/vX.Y : publie la Release de cette variante.
+# - Une erreur ATS fait échouer le build (option ats-warn-only pour seulement la signaler).
+
+on:
+  workflow_call:
+    inputs:
+      ats-warn-only:
+        type: boolean
+        default: false
+        description: "Signaler les erreurs ATS sans faire échouer le build"
+      public:
+        type: boolean
+        default: false
+        description: "Construire avec les coordonnées publiques (bloc public: de private/contact.yaml)"
+    secrets:
+      CV_CONTACT:
+        required: false
+        description: "Contenu YAML de private/contact.yaml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # tags et historique, pour `cv status`
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install pandoc and poppler
+        run: sudo apt-get update -q && sudo apt-get install -y -q pandoc poppler-utils
+
+      - name: Coordonnées privées
+        env:
+          CV_CONTACT: ${{ secrets.CV_CONTACT }}
+        run: |
+          if [ -n "$CV_CONTACT" ]; then
+            mkdir -p private && printf '%s\n' "$CV_CONTACT" > private/contact.yaml
+          else
+            echo "::warning::Secret CV_CONTACT absent : coordonnées prises dans le master (ou retirées avec public)."
+          fi
+
+      - name: Données personnelles dans le dépôt
+        run: uv run cv check-pii || echo "::warning::cv check-pii a détecté des données personnelles suivies par Git."
+
+      - name: Build et vérification ATS
+        run: |
+          flags=""
+          [ "${{ inputs.public }}" = "true" ] && flags="$flags --public"
+          [ "${{ inputs.ats-warn-only }}" = "true" ] && flags="$flags --ats-warn-only"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            uv run cv build "${GITHUB_REF_NAME%%/*}" $flags
+          else
+            uv run cv build --all $flags
+          fi
+          cat build/*/ats-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cv-${{ github.sha }}
+          path: |
+            build/**/*.pdf
+            build/**/*.docx
+            build/**/*.yaml
+            build/**/ats-report.*
+            build/**/ats/*.txt
+          retention-days: 30
+
+      - name: Release des nouvelles versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          publish() {  # $1 = variante, $2 = version
+            local v="$1" ver="$2" tag="$1/v$2"
+            if gh release view "$tag" >/dev/null 2>&1; then echo "$tag : déjà publiée"; return; fi
+            local notes info
+            notes=$(awk -v t="## $tag" 'index($0,t)==1{p=1;next} /^## /{p=0} p' CHANGELOG.md)
+            info=$(python3 -c "import json;i=json.load(open('build/$v/build-info.json'));a=i.get('ats',{});print(f\"Traçabilité : commit {i['commit']} · cvtool {i.get('cvtool','?')} · design {i['design']} v{i['design_version']} · palette {i['colors']} · tags {','.join(i['tags'])} · {i['pages']} page(s) · ATS {a.get('status','?')} ({a.get('errors',0)} erreur(s), {a.get('warnings',0)} avertissement(s))\")")
+            gh release create "$tag" build/$v/*.pdf build/$v/*.docx build/$v/*.yaml build/$v/ats-report.md \
+              --target "$GITHUB_SHA" --title "$tag" --notes "${notes:-Voir CHANGELOG.md}"$'\n\n'"$info"
+          }
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            publish "${GITHUB_REF_NAME%%/*}" "${GITHUB_REF_NAME#*/v}"
+          else
+            uv run cv list --json | python3 -c "import json,sys;[print(v['name'],v['version']) for v in json.load(sys.stdin)['variants'] if v['version']]" |
+              while read -r v ver; do publish "$v" "$ver"; done
+          fi

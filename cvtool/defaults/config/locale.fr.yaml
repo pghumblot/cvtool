@@ -1,0 +1,12 @@
+locale:
+  language: french
+  last_updated: Mis à jour le
+  month: mois
+  months: mois
+  year: an
+  years: ans
+  present: aujourd'hui
+  phrases:
+    degree_with_area: DEGREE en AREA
+  month_abbreviations: [janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]
+  month_names: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
