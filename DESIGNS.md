@@ -18,6 +18,8 @@ Une Release indique toujours le design et sa version utilisés.
 
 ## hybride-gauche (C, en-tête à gauche)
 - **v1** — 2026-12-09 — hybride avec en-tête aligné à gauche et photo à droite.
+- **v2** — 2026-12-13 — lisibilité ATS : URL LinkedIn et GitHub en clair à côté des icônes,
+  dates en gras écrites après le poste ou le diplôme au lieu d'une colonne à droite.
 
 ## harvard-couleur (B)
 - **v1** — 2026-12-09 — harvard en couleur : XCharter partout, titres centrés entre deux traits.

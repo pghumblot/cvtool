@@ -1,6 +1,6 @@
 [project]
 name = "cvtool"
-version = "1.0.1"
+version = "1.0.2"
 description = "CV as code au-dessus de RenderCV : variantes par tags, brouillons, comparaison visuelle, vérification ATS et publication versionnée."
 readme = "README.md"
 license = "MIT"

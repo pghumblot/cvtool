@@ -1,5 +1,10 @@
 # Journal des versions de cvtool
 
+## v1.0.2 — 2026-12-13
+
+- **Design `hybride-gauche` v2** : URL LinkedIn et GitHub en clair à côté des icônes, dates en gras
+  après le poste ou le diplôme au lieu d'une colonne à droite (mieux lues par les ATS).
+
 ## v1.0.1 — 2026-12-13
 
 - **Repères de gabarit** `⟦accent⟧…⟦/⟧` et `⟦muted⟧…⟦/⟧` : la compilation Typst ne plante plus

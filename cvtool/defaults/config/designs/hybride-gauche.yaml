@@ -1,6 +1,6 @@
 # Design « hybride-gauche ». Toute modification visible = incrémenter meta.version et noter dans DESIGNS.md.
 meta:
-  version: 1
+  version: 2
   description: C avec en-tête aligné à gauche et photo à droite.
 design:
   theme: classic
@@ -47,21 +47,21 @@ design:
     experience_entry:
       main_column: '⟦accent⟧**COMPANY**⟦/⟧ -- LOCATION
 
-        *POSITION*
+        *POSITION* · **DATE**
 
         ⟦muted⟧SUMMARY⟦/⟧
 
         HIGHLIGHTS'
-      date_and_location_column: DATE
+      date_and_location_column: ''
     education_entry:
       main_column: '**INSTITUTION** -- LOCATION
 
-        AREA
+        AREA · **DATE**
 
         SUMMARY
 
         HIGHLIGHTS'
-      date_and_location_column: DATE
+      date_and_location_column: ''
       degree_column: null
     normal_entry:
       main_column: '⟦accent⟧**NAME**⟦/⟧ -- LOCATION
@@ -74,6 +74,7 @@ design:
     photo_width: 2.8cm
     connections:
       show_icons: true
+      display_urls_instead_of_usernames: true
       separator: ''
       space_between_connections: 0.4cm
       phone_number_format: international
