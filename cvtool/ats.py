@@ -29,7 +29,7 @@ LIGATURES = re.compile(r"[ﬀ-ﬆ]")
 DASHES = re.compile(r"[‐-―−⁃]")
 SPACES = re.compile(r"[  -​  　]")
 MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
-MARKERS = re.compile(r"⟦(\\?/)?[a-z]*⟧")
+MARKERS = re.compile(r"⟦(?:\\?/|[a-z]*)⟧?|⟧")  # repères de gabarit, même tronqués
 WORD = re.compile(r"[^\W_]{3,}", re.UNICODE)
 
 # Titres de section que les ATS reconnaissent couramment (FR / EN), normalisés.

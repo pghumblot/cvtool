@@ -21,13 +21,75 @@ def _rendercv_cmd() -> list[str]:
     return [exe] if exe else [sys.executable, "-m", "rendercv"]
 
 
+# Repère complet ; RenderCV échappe « / » en « \/ » dans le Typst.
+MARKER = re.compile(r"⟦(accent|muted|\\?/)⟧")
+# Débris d'un repère tronqué par RenderCV (« ⟦muted », « ⟦/ », « ⟧ » seul).
+MARKER_DEBRIS = re.compile(r"⟦(?:accent|muted|\\?/)?|⟧")
+# Ligne qui ouvre ou ferme un bloc Typst (#regular-entry(, [, ], titre…) : un repère ne la franchit pas.
+BLOCK_EDGE = re.compile(r"^(?:[ \t]*[\[\]()],?[ \t]*|#.*|=.*)$", re.M)
+
+
+def balance_markers(text: str) -> str:
+    """Rend les repères ⟦…⟧ bien formés : chaque ouvrant a son fermant, sans débris ni repère vide.
+
+    Quand une entrée n'a pas un champ du gabarit (SUMMARY, LOCATION…), RenderCV retire le placeholder
+    et nettoie la fin de chaque ligne de l'entrée (clean_trailing_parts) : un « ⟦/⟧ » en fin de ligne
+    disparaît, et un repère collé au placeholder absent est tronqué (« ⟦muted »).
+    Règles : un ouvrant sans fermant est fermé en fin de sa ligne (ou retiré si rien ne le suit) ;
+    un fermant sans ouvrant est retiré ; un repère sans contenu est retiré.
+    Un repère peut couvrir plusieurs lignes (durée sous DATE) tant qu'aucun autre repère ni bord
+    de bloc Typst ne s'intercale.
+    """
+    parts = MARKER.split(text)  # texte, nom, texte, nom, …
+    text = "".join(MARKER_DEBRIS.sub("", p) if i % 2 == 0 else f"⟦{p}⟧" for i, p in enumerate(parts))
+
+    toks = list(MARKER.finditer(text))
+    drop: set[int] = set()            # repères à retirer (indices dans toks)
+    inserts: list[int] = []           # positions où insérer un fermant
+    stack: list[int] = []
+
+    def close_at_eol(i: int) -> None:
+        start = toks[i].end()
+        eol = text.find("\n", start)
+        rest = text[start:len(text) if eol < 0 else eol].rstrip()
+        if MARKER.sub("", rest).strip():
+            inserts.append(start + len(rest))
+        else:
+            drop.add(i)
+
+    for j, m in enumerate(toks):
+        closing = m[1].endswith("/")
+        while stack:
+            between = text[toks[stack[-1]].end():m.start()]
+            if "\n" in between and (not closing or BLOCK_EDGE.search(between, between.index("\n") + 1)):
+                close_at_eol(stack.pop())
+            else:
+                break
+        if not closing:
+            stack.append(j)
+        elif not stack:
+            drop.add(j)
+        else:
+            i = stack.pop()
+            if not text[toks[i].end():m.start()].strip():
+                drop |= {i, j}
+    for i in reversed(stack):
+        close_at_eol(i)
+
+    edits = [(toks[i].start(), toks[i].end(), "") for i in drop]
+    edits += [(p, p, "⟦/⟧") for p in inserts]
+    for start, end, new in sorted(edits, key=lambda e: (e[0], e[1]), reverse=True):
+        text = text[:start] + new + text[end:]
+    return text
+
+
 def apply_markers(typ_path: Path, accent: str) -> bool:
     text = typ_path.read_text(encoding="utf-8")
-    if "⟦" not in text:
+    if "⟦" not in text and "⟧" not in text:
         return False
-    text = (text.replace("⟦accent⟧", f"#text(fill: {accent}, size: 1.08em)[")
-                .replace("⟦muted⟧", f"#text(fill: {MUTED})[")
-                .replace("⟦\\/⟧", "]").replace("⟦/⟧", "]"))  # RenderCV échappe « / » en « \/ »
+    text = MARKER.sub(lambda m: {"accent": f"#text(fill: {accent}, size: 1.08em)[",
+                                 "muted": f"#text(fill: {MUTED})["}.get(m[1], "]"),
+                      balance_markers(text))
     typ_path.write_text(text, encoding="utf-8")
     return True
 
@@ -44,7 +106,7 @@ def recompile(typ_path: Path, pdf_path: Path) -> None:
 
 def fix_markdown(md_path: Path, cv: dict, language: str) -> None:
     """En-tête du Word : nom, titre du poste, coordonnées sur une ligne, libellés traduits."""
-    text = re.sub(r"⟦(\\?/)?[a-z]*⟧", "", md_path.read_text(encoding="utf-8"))
+    text = MARKER_DEBRIS.sub("", md_path.read_text(encoding="utf-8"))
     head, sep, body = text.partition("\n\n\n")
     contacts = [line[2:].strip() for line in head.splitlines() if line.startswith("- ")]
     if language == "fr":

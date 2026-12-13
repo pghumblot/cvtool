@@ -1,5 +1,13 @@
 # Journal des versions de cvtool
 
+## v1.0.1 — 2026-12-13
+
+- **Repères de gabarit** `⟦accent⟧…⟦/⟧` et `⟦muted⟧…⟦/⟧` : la compilation Typst ne plante plus
+  (« unclosed delimiter ») quand une entrée n'a pas un champ du gabarit (SUMMARY, LOCATION…).
+  RenderCV retirait alors le `⟦/⟧` placé en fin de ligne, ou tronquait un repère collé au champ absent.
+  Un repère ouvert est maintenant fermé en fin de sa ligne ; un repère vide, orphelin ou tronqué est retiré.
+- Export Word et texte comparé par la vérification ATS : les débris de repères sont aussi retirés.
+
 ## v1.0.0 — 2026-12-10
 
 Première version publique, extraite d'un dépôt de CV personnel.
