@@ -127,7 +127,7 @@ statut ATS. Une version publiée n'est jamais écrasée.
 
 ## Designs fournis
 
-`classic`, `encre`, `hybride`, `hybride-gauche`, `harvard-couleur` (voir [DESIGNS.md](DESIGNS.md)), et des
+`classic`, `encre`, `hybride`, `hybride-gauche`, `hybride-gauche-justifie`, `harvard-couleur` (voir [DESIGNS.md](DESIGNS.md)), et des
 palettes nommées. Un fichier du même nom dans `config/` de votre dépôt l'emporte. Repères disponibles dans les
 gabarits : `⟦accent⟧…⟦/⟧` (couleur `company` de la palette) et `⟦muted⟧…⟦/⟧` (gris discret).
 

@@ -28,6 +28,15 @@ def test_mode_public_remplace_et_retire(project):
     assert A.assemble(project, spec).meta["contact"] == "public"
 
 
+def test_overrides_apres_contact_null_retire(project):
+    spec = A.load_spec(project, "exemple-fr")
+    spec.overrides = {"location": None, "headline": "Titre remplacé"}
+    cv = A.assemble(project, spec).doc["cv"]
+    assert "location" not in cv                                   # retiré malgré private/contact.yaml
+    assert cv["headline"] == "Titre remplacé"
+    assert A.assemble(project, A.load_spec(project, "exemple-fr")).doc["cv"].get("location")  # témoin
+
+
 def test_sans_fichier_contact_le_master_fait_foi(project):
     (project / "private" / "contact.yaml").unlink()
     asm = A.assemble(project, A.load_spec(project, "exemple-fr"))

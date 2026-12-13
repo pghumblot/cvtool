@@ -1,5 +1,12 @@
 # Journal des versions de cvtool
 
+## v1.0.3 — 2026-12-13
+
+- **Design `hybride-gauche` v3** : espace sous le nom porté de 0,3 à 0,5 cm.
+- **Nouveau design `hybride-gauche-justifie` v1** : hybride-gauche v3 avec texte justifié sans césure.
+- **`overrides` d'une variante** : appliqués après les coordonnées de `private/contact.yaml`, ils l'emportent
+  désormais sur elles. Une valeur `null` retire le champ (ex. `overrides: {location: null}` pour masquer la ville).
+
 ## v1.0.2 — 2026-12-13
 
 - **Design `hybride-gauche` v2** : URL LinkedIn et GitHub en clair à côté des icônes, dates en gras

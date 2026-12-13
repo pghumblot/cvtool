@@ -1,6 +1,6 @@
 # Design « hybride-gauche ». Toute modification visible = incrémenter meta.version et noter dans DESIGNS.md.
 meta:
-  version: 2
+  version: 3
   description: C avec en-tête aligné à gauche et photo à droite.
 design:
   theme: classic
@@ -79,7 +79,7 @@ design:
       space_between_connections: 0.4cm
       phone_number_format: international
     alignment: left
-    space_below_name: 0.3cm
+    space_below_name: 0.5cm
     space_below_headline: 0.3cm
     space_below_connections: 0.35cm
     photo_position: right

@@ -218,8 +218,13 @@ def assemble(root: Path, spec: Spec) -> Assembled:
     cv.pop("custom_connections", None)
     if conns:
         cv["custom_connections"] = conns
-    cv.update(spec.overrides or {})
     contact_source = apply_contact(cv, load_contact(root), spec.public)
+    # Après les coordonnées : une variante peut retirer un champ (`location: null`) ou le remplacer.
+    for k, v in (spec.overrides or {}).items():
+        if v is None:
+            cv.pop(k, None)
+        else:
+            cv[k] = v
     if spec.photo and (root / spec.photo).exists():
         cv["photo"] = str((root / spec.photo).resolve())
 
